@@ -24,7 +24,6 @@ df["company_name"] = df["company_name"].str.strip().replace({"Camelliaass": "Cam
 # Remove unrealistic BHK values (data entry errors)
 df = df[df["bhk_count"] <= 10]
 
-df = df.drop_duplicates()
 # print(df)
 print(df.info())
 
