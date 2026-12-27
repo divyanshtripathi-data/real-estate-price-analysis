@@ -74,9 +74,5 @@ most_expensive_builder = df.groupby('company_name')['rate_per_sqft'].mean().sort
 print(f"Top 5 companies by average rate per sqft:\n{most_expensive_builder}")
 
 # Question 10: Are larger homes more expensive per sqft?
-# Hide the extreme 1% on both axes so the pattern is visible (chart only)
-plot_df = df[(df['area'] <= df['area'].quantile(0.99)) & (df['rate_per_sqft'] <= df['rate_per_sqft'].quantile(0.99))]
-sns.scatterplot(data=plot_df, x='area', y='rate_per_sqft', s=10, alpha=0.3)
-plt.title('Area vs rate per sqft (extreme 1% hidden)')
-plt.savefig('area_vs_rate.png', dpi=150, bbox_inches='tight')
+sns.scatterplot(data=df, x='area', y='rate_per_sqft')
 plt.show()
